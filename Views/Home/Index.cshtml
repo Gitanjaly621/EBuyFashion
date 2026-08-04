@@ -1,0 +1,163 @@
+﻿@model IEnumerable<EBuyFashion.Models.ProductCard>
+
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+@* <div class="text-center">
+    <h1 class="display-4">Welcome</h1>
+    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+</div> *@
+
+<div class="container my-5">
+    <div class="row align-items-center mb-5">
+        <div class="col-md-7 position-relative">
+            <h1 class="display-3 fw-bold text-dark">
+                You can feel <br />
+                <span style="color: #e59352;">fashion</span> sense.
+            </h1>
+            @* <div class="position-absolute" style="top: 10px; right: 10%; width: 80px; height: 80px; border-radius: 50%; overflow: hidden; background-color: #e59352;">
+                <img src="/images/small-model.jpg" class="img-fluid" alt="Fashion">
+            </div> *@
+            
+        </div>
+        <div class="col-md-5">
+            <p class="text-muted fs-5">
+                E.buy is the right place for you to buy your fashion clothes with a reasonable price and trust.
+            </p>
+            <div class="mt-4">
+                <a href="#" class="btn btn-primary btn-lg rounded-pill px-4 me-3" style="background-color: #3b82f6; border: none;">Shop Now</a>
+                <a href="#" class="btn btn-outline-dark btn-lg rounded-pill px-4">Learn More</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mt-5">
+        @foreach (var item in Model)
+        {
+            <div class="col-md-4">
+                <div class="card border-0 rounded-4 overflow-hidden shadow-sm" style="background-color: @item.BackgroundColor; height: 450px;">
+                    <img src="@item.ImageUrl" class="" style="object-fit: cover;" alt="Fashion Item">
+                </div>
+            </div>
+        }
+    </div>
+        
+</div>
+
+
+<!-- Custom Styling for Popular Categories -->
+<style>
+    .section-title {
+        font-size: 2.2rem;
+        font-weight: 700;
+        color: #111111;
+        margin-bottom: 40px;
+    }
+    /* Oval/Capsule card shape jesa screenshot me h */
+    .category-card {
+        background-color: #ffffff;
+        border-radius: 80px; /* Isse top aur bottom bilkul capsule jesa round ho jayega */
+        padding: 15px 15px 30px 15px;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03); /* Soft smooth shadow */
+        border: none;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        text-decoration: none;
+        display: block;
+    }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+        }
+    Image ke piche ka colorful circle
+    .category-img-container {
+        width: 110px;
+        height: 110px;
+        border-radius: 50%;
+        overflow: hidden;
+        margin: 0 auto 20px auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+        .category-img-container img {
+            width: 7
+
+0%;
+            height: 90%;
+            object-fit: cover;
+        }
+
+    .category-name {
+        font-size: 1.15rem;
+        font-weight: 600;
+        color: #111111;
+        margin: 0;
+    }
+</style> 
+
+<!-- Popular Categories Section -->
+<div class="container my-5 py-5 text-center">
+
+    <!-- Section Heading -->
+    <h2 class="section-title">Popular categories</h2>
+
+    <!-- 6 Columns Grid for Categories -->
+    <div class="row row-cols-2 row-cols-sm-3 row-cols-md-6 g-4 justify-content-center">
+        @if (ViewBag.Categories != null)
+        {
+            foreach (var cat in ViewBag.Categories)
+            {
+                <div class="col">
+                    <a href="#" class="category-card">
+                        <!-- Inner Circle with Background Color and Image -->
+                        <div class="category-img-container" style="background-color: @cat.BgColor;">
+                            <img src="@cat.ImageUrl" alt="@cat.Name">
+                        </div>
+                        <!-- Text/Category Name -->
+                        <h5 class="category-name">@cat.Name</h5>
+                    </a>
+                </div>
+            }
+        }
+    </div>
+</div>
+
+
+<div class="container my-5 py-4">
+
+    <div class="bestseller-header">
+        <h2 class="bestseller-title">Best sellers for today</h2>
+        <a href="#" class="btn btn-view-all shadow-sm">View All</a>
+    </div>
+
+    <div class="row g-4">
+        @if (ViewBag.BestSellers != null)
+        {
+            foreach (var product in ViewBag.BestSellers)
+            {
+                <div class="col-md-4">
+                    <div class="card product-card h-100">
+
+                        <div class="product-img-wrapper">
+                            <img src="@product.ImageUrl" alt="@product.Title">
+                        </div>
+
+                        <div class="product-body">
+                            <h4 class="product-title">@product.Title</h4>
+
+                            <div class="product-meta">
+                                <span class="product-price">$@product.Price.ToString("0.00")</span>
+                                <a href="#" class="btn btn-shop-item">Shop Now</a>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            }
+        }
+    </div>
+</div>
